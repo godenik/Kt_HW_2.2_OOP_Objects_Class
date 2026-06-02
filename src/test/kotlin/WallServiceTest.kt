@@ -40,11 +40,8 @@ class WallServiceTest {
     fun checkAttachment() {
         val audio = Audio(1,22, "Eminem", "Stan", 340)
         val video = Video(2,33, "Music video", "Eminem - Stan", 340 )
-        val post1 = Post(id = 0, ownerId = 222, fromId = 222, text = "Hello", likes = Likes(0), arrayOf(AudioAttachment(audio)))
-        val post2 = Post(id = 1, ownerId = 333, fromId = 333, text = "Hello Kotlin", likes = Likes(5), arrayOf(VideoAttachment(video)))
-        val added1 = WallService.add(post1)
-        val added2 = WallService.add(post2)
-        val updated = added2.copy(text = "Hello Kotlin", likes = Likes(2), attachments = arrayOf(VideoAttachment(video)))
+        WallService.add(Post(id = 0, ownerId = 222, fromId = 222, text = "Hello", likes = Likes(0), arrayOf(AudioAttachment(audio))))
+        WallService.add(Post(id = 1, ownerId = 333, fromId = 333, text = "Hello Kotlin", likes = Likes(5), arrayOf(VideoAttachment(video))))
         val result1 = WallService.getId(1)
         val result2 = WallService.getId(2)
         assertEquals("audio", (result1?.attachments?.first() as AudioAttachment).type)
