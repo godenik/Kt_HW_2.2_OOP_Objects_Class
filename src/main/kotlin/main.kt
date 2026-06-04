@@ -1,27 +1,23 @@
-interface Attachment {
-    val type: String
-    fun printInfo(): String
+sealed class Attachment(val type: String) {
+    abstract fun printInfo(): String
 }
 
 data class Audio(val id: Int, val ownerId: Int, val artist: String, val title: String, val duration: Int)
-data class AudioAttachment(val audio: Audio) : Attachment {
-    override val type = "audio"
-    override fun printInfo(): String {
+data class AudioAttachment(val audio: Audio) : Attachment("audio") {
+        override fun printInfo(): String {
         return "Audio: ${audio.artist} - ${audio.title}, Duration: ${audio.duration}"
     }
 }
 
 data class Video(val id: Int, val ownerId: Int, val title: String, val description: String, val duration: Int)
-data class VideoAttachment(val video: Video) : Attachment {
-    override val type = "video"
+data class VideoAttachment(val video: Video) : Attachment("video") {
     override fun printInfo(): String {
         return "Video: ${video.title} - ${video.description}, Duration: ${video.duration}"
     }
 }
 
 data class Photo(val id: Int, val ownerId: Int, val title: String, val text: String, val size: Int)
-data class PhotoAttachment(val photo: Photo) : Attachment {
-    override val type = "photo"
+data class PhotoAttachment(val photo: Photo) : Attachment("photo") {
     override fun printInfo(): String {
         return "Photo: ${photo.title} - ${photo.text}, Size: ${photo.size}"
     }
@@ -88,7 +84,7 @@ fun main() {
     val video = Video(2,344,"Music video", "Eminem - Stan", 404)
     val photo = Photo(3, 454, "It's me", "1st class", 6)
     WallService.add(Post(id = 1, ownerId = 22, fromId = null, "Hello", likes = Likes(10), attachments = arrayOf(AudioAttachment(audio))))
-    WallService.add(Post(id = 1, ownerId = 22, fromId = 33, text = "How are you?", attachments = arrayOf(VideoAttachment(video))))
+    WallService.add(Post(id = 2, ownerId = 22, fromId = 33, text = "How are you?", attachments = arrayOf(VideoAttachment(video))))
     WallService.add(Post(3, 33, 22, text = "Empty", likes = Likes(15), attachments = arrayOf(PhotoAttachment(photo))))
     WallService.update(Post(3, 33, 22, text = "Bye", attachments = arrayOf(AudioAttachment(audio))))
     WallService.printPost()
